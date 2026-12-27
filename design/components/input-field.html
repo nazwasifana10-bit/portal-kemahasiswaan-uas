@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Poliban Kemahasiswaan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-primary mb-2">Input Field</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Kolom isian formulir standar untuk login admin, pencarian berita/UKM, dan formulir pengelolaan konten CMS.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">text</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Input teks satu baris untuk judul berita, nama UKM, atau data teks umum.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-2xl">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Judul Berita</span>
+        <input
+          type="text"
+          placeholder="Masukkan judul berita resmi"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change"
+        >
+        <span id="input-field-text-1-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Maksimal 120 karakter agar tampil utuh di beranda.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">with-icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Input dengan ikon di sisi kiri untuk pencarian direktori UKM, pencarian berita, atau email login admin.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-2xl">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Institusi</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">mail</span>
+          <input
+            type="email"
+            placeholder="admin@poliban.ac.id"
+            inputmode="email"
+            class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change"
+          >
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gunakan akun email resmi Politeknik Negeri Banjarmasin.</span>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

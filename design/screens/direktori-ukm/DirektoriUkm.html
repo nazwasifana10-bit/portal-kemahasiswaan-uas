@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori &amp; Detail UKM — Portal Kemahasiswaan Poliban</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-primary text-on-primary py-2 px-page-margin">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <p class="font-body text-body-sm text-on-primary-container">Portal Resmi Bidang Kemahasiswaan Politeknik Negeri Banjarmasin</p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../beranda/Beranda.html" class="font-label text-label-sm text-on-primary hover:text-secondary-container transition-colors duration-state-change">Visi &amp; Misi</a>
+        <a href="../login-admin/LoginAdmin.html" class="inline-flex items-center gap-1.5 font-label text-label-sm text-secondary-container hover:underline">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+          <span>Portal Admin</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3 shrink-0">
+        <div class="w-11 h-11 rounded bg-primary-container text-secondary-container flex items-center justify-center font-headline text-title-lg border-2 border-secondary-container">
+          PB
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-primary leading-tight">Kemahasiswaan Poliban</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Politeknik Negeri Banjarmasin</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../beranda/Beranda.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Beranda</a>
+        <a href="../daftar-detail-berita/DaftarDanDetailBerita.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Berita &amp; Pengumuman</a>
+        <a href="DirektoriUkm.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-secondary-container py-2">Direktori UKM</a>
+        <a href="../agenda-ukm/AgendaKegiatanUkm.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Agenda UKM</a>
+        <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Program Studi</a>
+        <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Fasilitas</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../agenda-ukm/AgendaKegiatanUkm.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-4 py-2 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg">Agenda UKM</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-xl px-page-margin">
+    <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+      <!-- Header & Pencarian UKM -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-primary">Direktori Unit Kegiatan Mahasiswa (UKM)</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Cari UKM berdasarkan nama atau bidang minat, lalu klik kartu untuk melihat profil dan daftar kegiatannya.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm w-full lg:w-auto">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full sm:w-72">
+            <span class="sr-only" data-design-text-token="label-md">Cari nama UKM</span>
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="ukm-search" type="search" placeholder="Cari nama UKM..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <select id="ukm-bidang" aria-label="Filter bidang UKM" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <option value="Semua">Semua Bidang</option>
+            <option value="Penalaran & Teknologi">Penalaran &amp; Teknologi</option>
+            <option value="Olahraga">Olahraga</option>
+            <option value="Seni & Budaya">Seni &amp; Budaya</option>
+            <option value="Sosial & Kerohanian">Sosial &amp; Kerohanian</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Split: Grid Direktori UKM (7 cols) + Detail UKM & Kegiatannya (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Daftar UKM -->
+        <section aria-label="Daftar UKM" class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-primary">Daftar UKM Terdaftar</h2>
+            <span id="ukm-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums">4 UKM</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <button type="button" data-ukm-idx="0" data-bidang="Penalaran & Teknologi" class="ukm-card h-full text-left rounded-md bg-surface-container-lowest border-2 border-primary p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Penalaran &amp; Teknologi</span>
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">3 Kegiatan</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-primary">UKM Robotika Poliban</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Wadah riset otomasi, mikrokontroler, dan kompetisi robotik mahasiswa.</p>
+              </div>
+              <span class="font-label text-label-lg text-primary inline-flex items-center gap-1">
+                <span>Lihat Detail &amp; Kegiatan</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </span>
+            </button>
+
+            <button type="button" data-ukm-idx="1" data-bidang="Seni & Budaya" class="ukm-card h-full text-left rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Seni &amp; Budaya</span>
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">2 Kegiatan</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">UKM Sanggar Seni Banua</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Pelestarian seni tari daerah Kalimantan Selatan, teater, dan musik kampus.</p>
+              </div>
+              <span class="font-label text-label-lg text-primary inline-flex items-center gap-1">
+                <span>Lihat Detail &amp; Kegiatan</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </span>
+            </button>
+
+            <button type="button" data-ukm-idx="2" data-bidang="Olahraga" class="ukm-card h-full text-left rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Olahraga</span>
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">2 Kegiatan</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">UKM Olahraga &amp; Futsal Poliban</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Pembinaan atlet futsal, basket, dan bulu tangkis untuk ajang PORSENI.</p>
+              </div>
+              <span class="font-label text-label-lg text-primary inline-flex items-center gap-1">
+                <span>Lihat Detail &amp; Kegiatan</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </span>
+            </button>
+
+            <button type="button" data-ukm-idx="3" data-bidang="Sosial & Kerohanian" class="ukm-card h-full text-left rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Sosial &amp; Kerohanian</span>
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">2 Kegiatan</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">UKM KSR PMI Unit Poliban</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Korps Sukarela Palang Merah Indonesia untuk aksi donor darah dan tanggap bencana.</p>
+              </div>
+              <span class="font-label text-label-lg text-primary inline-flex items-center gap-1">
+                <span>Lihat Detail &amp; Kegiatan</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Detail UKM beserta Kegiatannya -->
+        <aside aria-label="Detail UKM Terpilih" class="lg:col-span-5 rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden shadow-sm">
+          <img id="ukm-detail-img" src="../../images/ukm_kegiatan.jpg" alt="Kegiatan UKM Robotika Poliban" class="w-full h-52 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="ukm-detail-bidang" class="inline-flex self-start items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Penalaran &amp; Teknologi</span>
+              <h2 id="ukm-detail-nama" class="font-headline text-headline-sm text-primary">UKM Robotika Poliban</h2>
+              <p id="ukm-detail-desc" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Unit Kegiatan Mahasiswa yang berfokus pada pengembangan riset robotik, mikrokontroler, dan kecerdasan buatan terapan lintas jurusan di Politeknik Negeri Banjarmasin.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm p-3 rounded bg-surface-container-low border border-outline-variant">
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant">Ketua Umum</p>
+                <p id="ukm-detail-ketua" class="font-title text-title-sm text-on-surface">Ahmad Rizaldi</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant">Sekretariat</p>
+                <p id="ukm-detail-sekre" class="font-title text-title-sm text-on-surface">Student Center Lt. 2</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-md text-primary">Daftar Kegiatan UKM</h3>
+                <a href="../agenda-ukm/AgendaKegiatanUkm.html" class="font-label text-label-md text-secondary hover:underline">Lihat Semua Agenda</a>
+              </div>
+              <div id="ukm-events-list" class="grid grid-cols-1 gap-gutter-md">
+                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Pendaftaran Buka</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">12 Jan 2027</span>
+                  </div>
+                  <h4 class="font-headline text-title-md text-primary">Workshop Mikrokontroler &amp; IoT Dasar</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant">Lab Otomasi Elektro &bull; Terbuka untuk mahasiswa baru</p>
+                  <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant">09.00 – 15.00 WITA</span>
+                    <a href="../agenda-ukm/AgendaKegiatanUkm.html" class="font-label text-label-md text-primary hover:text-secondary inline-flex items-center gap-1">
+                      <span>Detail Agenda</span>
+                      <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </div>
+                </article>
+
+                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Terjadwal</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">28 Jan 2027</span>
+                  </div>
+                  <h4 class="font-headline text-title-md text-primary">Seleksi Internal Tim KRI Regional</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant">Aula Student Center &bull; Pukul 09.00 WITA</p>
+                  <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant">Khusus Anggota</span>
+                    <a href="../agenda-ukm/AgendaKegiatanUkm.html" class="font-label text-label-md text-primary hover:text-secondary inline-flex items-center gap-1">
+                      <span>Detail Agenda</span>
+                      <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </div>
+                </article>
+
+                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Terjadwal</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">14 Feb 2027</span>
+                  </div>
+                  <h4 class="font-headline text-title-md text-primary">Pameran Karya Teknologi Vokasi</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant">Selasar Gedung Utama Poliban</p>
+                  <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant">Terbuka Umum</span>
+                    <a href="../agenda-ukm/AgendaKegiatanUkm.html" class="font-label text-label-md text-primary hover:text-secondary inline-flex items-center gap-1">
+                      <span>Detail Agenda</span>
+                      <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-on-primary pt-12 pb-8 px-page-margin">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-10 border-b border-on-primary-container/20">
+      <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline text-title-md">PB</div>
+          <span class="font-headline text-title-lg text-on-primary">Kemahasiswaan Poliban</span>
+        </div>
+        <p class="font-body text-body-md text-on-primary-container max-w-prose">Jl. Brigjen H. Hasan Basri, Kayu Tangi, Banjarmasin Utara, Kalimantan Selatan 70123.</p>
+        <p class="font-mono text-mono-md text-on-primary-container">kemahasiswaan@poliban.ac.id</p>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-sm text-secondary-container uppercase tracking-wider">Navigasi Portal</h3>
+        <ul class="flex flex-col gap-2 font-body text-body-md text-on-primary-container">
+          <li><a href="../beranda/Beranda.html" class="hover:text-on-primary">Beranda</a></li>
+          <li><a href="../daftar-detail-berita/DaftarDanDetailBerita.html" class="hover:text-on-primary">Berita &amp; Pengumuman</a></li>
+          <li><a href="DirektoriUkm.html" class="hover:text-on-primary">Direktori UKM</a></li>
+          <li><a href="../agenda-ukm/AgendaKegiatanUkm.html" class="hover:text-on-primary">Agenda Kegiatan UKM</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-sm text-secondary-container uppercase tracking-wider">Tautan Sistem Informasi</h3>
+        <ul class="grid grid-cols-2 gap-2 font-body text-body-md text-on-primary-container">
+          <li><a href="#" class="hover:text-on-primary">SIAKAD Poliban</a></li>
+          <li><a href="#" class="hover:text-on-primary">PMB Poliban</a></li>
+          <li><a href="#" class="hover:text-on-primary">E-Learning</a></li>
+          <li><a href="#" class="hover:text-on-primary">Perpustakaan</a></li>
+          <li><a href="#" class="hover:text-on-primary">Tracer Study</a></li>
+          <li><a href="../login-admin/LoginAdmin.html" class="hover:text-secondary-container">Login Admin</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-on-primary-container">
+      <p>&copy; 2026 Bidang Kemahasiswaan Politeknik Negeri Banjarmasin.</p>
+      <p>Resmi &bull; Modern &bull; Melayani</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ukmData = [
+        {
+          bidang: "Penalaran & Teknologi",
+          nama: "UKM Robotika Poliban",
+          desc: "Unit Kegiatan Mahasiswa yang berfokus pada pengembangan riset robotik, mikrokontroler, dan kecerdasan buatan terapan lintas jurusan di Politeknik Negeri Banjarmasin.",
+          ketua: "Ahmad Rizaldi",
+          sekre: "Student Center Lt. 2",
+          img: "../../images/ukm_kegiatan.jpg",
+          events: [
+            { title: "Workshop Mikrokontroler & IoT Dasar", date: "12 Jan 2027", meta: "Lab Otomasi Elektro • Terbuka untuk mahasiswa baru" },
+            { title: "Seleksi Internal Tim KRI Regional", date: "28 Jan 2027", meta: "Aula Student Center • Pukul 09.00 WITA" },
+            { title: "Pameran Karya Teknologi Vokasi", date: "14 Feb 2027", meta: "Selasar Gedung Utama Poliban" }
+          ]
+        },
+        {
+          bidang: "Seni & Budaya",
+          nama: "UKM Sanggar Seni Banua",
+          desc: "Wadah ekspresi seni tari tradisional Banjar, musik panting, paduan suara, dan teater mahasiswa Poliban untuk acara resmi kampus dan festival daerah.",
+          ketua: "Rahma Putri",
+          sekre: "Student Center Lt. 1",
+          img: "../../images/fasilitas_auditorium.jpg",
+          events: [
+            { title: "Latihan Gabungan Tari Radap Rahayu", date: "16 Jan 2027", meta: "Auditorium Gedung Utama • Pukul 16.00 WITA" },
+            { title: "Pentas Seni Dies Natalis Poliban", date: "22 Feb 2027", meta: "Lapangan Utama Poliban" }
+          ]
+        },
+        {
+          bidang: "Olahraga",
+          nama: "UKM Olahraga & Futsal Poliban",
+          desc: "Membina bakat olahraga mahasiswa di cabang futsal, bola basket, voli, dan bulu tangkis untuk berkompetisi pada Pekan Olahraga dan Seni Politeknik se-Indonesia.",
+          ketua: "Dimas Saputra",
+          sekre: "GOR Poliban",
+          img: "../../images/hero_poliban_kampus.jpg",
+          events: [
+            { title: "Turnamen Futsal Antar Jurusan", date: "19 Jan 2027", meta: "GOR Poliban • Pukul 15.00 WITA" },
+            { title: "Seleksi Kontingen PORSENI 2027", date: "05 Feb 2027", meta: "GOR Poliban" }
+          ]
+        },
+        {
+          bidang: "Sosial & Kerohanian",
+          nama: "UKM KSR PMI Unit Poliban",
+          desc: "Organisasi kemanusiaan mahasiswa yang aktif dalam donor darah rutin, pertolongan pertama kegiatan kampus, serta bakti sosial kebencanaan.",
+          ketua: "Nadia Aulia",
+          sekre: "Klinik & Student Center",
+          img: "../../images/berita_beasiswa.jpg",
+          events: [
+            { title: "Aksi Donor Darah Triwulan I", date: "23 Jan 2027", meta: "Lobi Gedung Utama • Pukul 08.30 WITA" },
+            { title: "Pelatihan Pertolongan Pertama Dasar", date: "09 Feb 2027", meta: "Ruang Serbaguna Poliban" }
+          ]
+        }
+      ];
+
+      var cards = document.querySelectorAll(".ukm-card");
+      var searchInput = document.getElementById("ukm-search");
+      var bidangSelect = document.getElementById("ukm-bidang");
+      var countEl = document.getElementById("ukm-count");
+
+      function selectUkm(idx) {
+        var u = ukmData[idx];
+        document.getElementById("ukm-detail-img").src = u.img;
+        document.getElementById("ukm-detail-bidang").textContent = u.bidang;
+        document.getElementById("ukm-detail-nama").textContent = u.nama;
+        document.getElementById("ukm-detail-desc").textContent = u.desc;
+        document.getElementById("ukm-detail-ketua").textContent = u.ketua;
+        document.getElementById("ukm-detail-sekre").textContent = u.sekre;
+        document.getElementById("ukm-events-list").innerHTML = u.events.map(function (ev, idx) {
+          var badgeClass = idx === 0
+            ? "bg-secondary-container text-on-secondary-container"
+            : "bg-surface-variant text-primary";
+          var statusText = idx === 0 ? "Pendaftaran Buka" : "Terjadwal";
+          return '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-sm">' +
+            '<div class="flex items-center justify-between gap-2">' +
+            '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full ' + badgeClass + ' font-label text-label-sm">' + statusText + '</span>' +
+            '<span class="font-mono text-mono-md text-on-surface-variant tabular-nums">' + ev.date + '</span>' +
+            '</div>' +
+            '<h4 class="font-headline text-title-md text-primary">' + ev.title + '</h4>' +
+            '<p class="font-body text-body-sm text-on-surface-variant">' + ev.meta + '</p>' +
+            '<div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">' +
+            '<span class="font-label text-label-sm text-on-surface-variant">Kegiatan UKM</span>' +
+            '<a href="../agenda-ukm/AgendaKegiatanUkm.html" class="font-label text-label-md text-primary hover:text-secondary inline-flex items-center gap-1">' +
+            '<span>Detail Agenda</span>' +
+            '<span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>' +
+            '</a>' +
+            '</div>' +
+            '</article>';
+        }).join("");
+
+        cards.forEach(function (card, i) {
+          if (i === idx) {
+            card.classList.remove("border", "border-outline-variant");
+            card.classList.add("border-2", "border-primary");
+          } else {
+            card.classList.remove("border-2", "border-primary");
+            card.classList.add("border", "border-outline-variant");
+          }
+        });
+      }
+
+      function applyFilter() {
+        var q = searchInput.value.toLowerCase().trim();
+        var bidang = bidangSelect.value;
+        var visible = 0;
+        cards.forEach(function (card) {
+          var text = card.textContent.toLowerCase();
+          var b = card.getAttribute("data-bidang");
+          var match = (!q || text.indexOf(q) !== -1) && (bidang === "Semua" || b === bidang);
+          card.hidden = !match;
+          if (match) visible++;
+        });
+        countEl.textContent = visible + " UKM";
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          selectUkm(Number(card.getAttribute("data-ukm-idx")));
+        });
+      });
+      searchInput.addEventListener("input", applyFilter);
+      bidangSelect.addEventListener("change", applyFilter);
+    })();
+  </script>
+</body>
+</html>

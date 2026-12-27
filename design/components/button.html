@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — Poliban Kemahasiswaan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-primary mb-2">Button</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Tombol aksi utama, sekunder, ikon, dan destruktif untuk navigasi portal publik maupun panel admin Kemahasiswaan Poliban.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">primary</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Digunakan untuk aksi paling utama pada halaman atau formulir, seperti Masuk, Simpan Berita, dan Daftar Kegiatan.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Default</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg">Simpan Berita</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Secondary (Emas)</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg">Lihat Direktori UKM</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Tertiary (Outline)</span>
+        <!-- COMPONENT: button-tertiary -->
+        <button
+          data-component-id="button-tertiary"
+          data-component-type="button"
+          data-component-variant="tertiary"
+          type="button"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg">Batal</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Destructive</span>
+        <!-- COMPONENT: button-destructive -->
+        <button
+          data-component-id="button-destructive"
+          data-component-type="button"
+          data-component-variant="destructive"
+          type="button"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-error text-on-error font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg">Hapus Data</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-surface-container-high text-on-surface-variant cursor-not-allowed opacity-60 font-label text-label-lg"
+        >
+          <span data-design-text-token="label-lg">Simpan Berita</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Digunakan untuk tombol aksi ringkas di baris tabel, kontrol slider hero, atau tombol tutup dialog.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Edit data"
+        class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-primary hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">with-icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Digunakan ketika ikon memperkuat makna aksi, seperti Tambah Berita, Tambah UKM, atau Unduh Panduan.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Tambah Berita</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

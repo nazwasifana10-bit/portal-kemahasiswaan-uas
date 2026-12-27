@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar &amp; Detail Berita — Portal Kemahasiswaan Poliban</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-primary text-on-primary py-2 px-page-margin">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <p class="font-body text-body-sm text-on-primary-container">Portal Resmi Bidang Kemahasiswaan Politeknik Negeri Banjarmasin</p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../beranda/Beranda.html" class="font-label text-label-sm text-on-primary hover:text-secondary-container transition-colors duration-state-change">Visi &amp; Misi</a>
+        <a href="../login-admin/LoginAdmin.html" class="inline-flex items-center gap-1.5 font-label text-label-sm text-secondary-container hover:underline">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+          <span>Portal Admin</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3 shrink-0">
+        <div class="w-11 h-11 rounded bg-primary-container text-secondary-container flex items-center justify-center font-headline text-title-lg border-2 border-secondary-container">
+          PB
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-primary leading-tight">Kemahasiswaan Poliban</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Politeknik Negeri Banjarmasin</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../beranda/Beranda.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Beranda</a>
+        <a href="DaftarDanDetailBerita.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-secondary-container py-2">Berita &amp; Pengumuman</a>
+        <a href="../direktori-ukm/DirektoriUkm.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Direktori UKM</a>
+        <a href="../agenda-ukm/AgendaKegiatanUkm.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Agenda UKM</a>
+        <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Program Studi</a>
+        <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-state-change">Fasilitas</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../direktori-ukm/DirektoriUkm.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-4 py-2 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg">Jelajahi UKM</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-xl px-page-margin">
+    <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+      <!-- Page Header & Search -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-primary">Berita &amp; Pengumuman Kemahasiswaan</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Pilih artikel pada daftar untuk membaca detail berita lengkap atau saring berdasarkan kata kunci.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm w-full lg:w-auto">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full sm:w-72">
+            <span class="sr-only" data-design-text-token="label-md">Cari berita</span>
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="news-search" type="search" placeholder="Cari judul berita..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <select id="news-filter" aria-label="Filter kategori" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Prestasi">Prestasi</option>
+            <option value="Akademik">Akademik</option>
+            <option value="Beasiswa">Beasiswa</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Split Layout: Daftar Berita (Left 5 cols) + Detail Berita (Right 7 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Daftar Berita -->
+        <section aria-label="Daftar Berita" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-primary">Daftar Artikel</h2>
+            <span id="news-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums">4 artikel</span>
+          </div>
+
+          <div id="news-list" class="flex flex-col gap-gutter-md">
+            <button type="button" data-news-idx="0" data-category="Prestasi" class="news-item text-left rounded-md bg-surface-container-lowest border-2 border-primary p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Prestasi</span>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">24 Des 2026</span>
+              </div>
+              <h3 class="font-headline text-title-md text-primary">Tim Robotika Poliban Raih Medali Emas KMIPN VII</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Inovasi robot otonom pemilah sampah karya mahasiswa Teknik Elektro unggul di tingkat nasional.</p>
+            </button>
+
+            <button type="button" data-news-idx="1" data-category="Akademik" class="news-item text-left rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Akademik</span>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">21 Des 2026</span>
+              </div>
+              <h3 class="font-headline text-title-md text-on-surface">Sosialisasi Program Magang Berdampak Semester Genap</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Lebih dari 35 mitra industri Kalimantan Selatan membuka kuota magang terstruktur.</p>
+            </button>
+
+            <button type="button" data-news-idx="2" data-category="Beasiswa" class="news-item text-left rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Beasiswa</span>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">20 Des 2026</span>
+              </div>
+              <h3 class="font-headline text-title-md text-on-surface">Pendaftaran Beasiswa KIP-Kuliah &amp; PPA Tahun 2026/2027</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Jadwal resmi verifikasi berkas mahasiswa berprestasi dan kurang mampu secara ekonomi.</p>
+            </button>
+
+            <button type="button" data-news-idx="3" data-category="Prestasi" class="news-item text-left rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Prestasi</span>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">14 Des 2026</span>
+              </div>
+              <h3 class="font-headline text-title-md text-on-surface">Mahasiswa Poliban Juara 1 Kompetisi Akuntansi Vokasi Nasional</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Delegasi Jurusan Akuntansi berhasil menyisihkan 42 tim dari politeknik negeri seluruh Indonesia.</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- Detail Berita -->
+        <article aria-label="Detail Berita" class="lg:col-span-7 rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden shadow-sm">
+          <img id="detail-img" src="../../images/berita_robotika.jpg" alt="Ilustrasi berita terpilih" class="w-full h-72 object-cover">
+          <div class="p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span id="detail-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Prestasi</span>
+              </span>
+              <span id="detail-date" class="font-mono text-mono-md text-on-surface-variant tabular-nums">24 Desember 2026</span>
+              <span class="font-body text-body-sm text-on-surface-variant">&bull; Ditulis oleh Humas Kemahasiswaan Poliban</span>
+            </div>
+
+            <h2 id="detail-title" class="font-headline text-headline-md text-primary text-balance">
+              Tim Robotika Poliban Raih Medali Emas KMIPN VII
+            </h2>
+
+            <div id="detail-body" class="flex flex-col gap-gutter-md font-body text-body-lg text-on-surface text-pretty max-w-prose">
+              <p>
+                Tim inovasi mahasiswa Politeknik Negeri Banjarmasin (Poliban) kembali menorehkan prestasi membanggakan pada ajang Kompetisi Mahasiswa Informatika Politeknik Nasional (KMIPN) VII tahun 2026. Dalam kategori Internet of Things dan Otomasi Cerdas, prototipe robot pemilah sampah organik dan anorganik berhasil meraih medali emas.
+              </p>
+              <p>
+                Ketua tim, Ahmad Rizaldi (D4 Teknik Elektronika), menyampaikan bahwa pengembangan prototipe dilakukan selama empat bulan di Laboratorium Robotika Student Center dengan bimbingan dosen Jurusan Teknik Elektro. Sistem memanfaatkan kamera visi komputer untuk mendeteksi material plastik, logam, dan kertas secara waktu nyata.
+              </p>
+              <p>
+                Wakil Direktur III Bidang Kemahasiswaan mengapresiasi capaian tersebut dan memastikan dukungan pendanaan riset mahasiswa akan terus ditingkatkan agar semakin banyak karya terapan Poliban yang siap dihilirisasi ke industri daerah.
+              </p>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <a href="../beranda/Beranda.html" class="font-label text-label-lg text-primary hover:text-secondary inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                <span>Kembali ke Beranda</span>
+              </a>
+              <span class="font-body text-body-sm text-on-surface-variant">Slug: /berita/tim-robotika-poliban-raih-emas</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-on-primary pt-12 pb-8 px-page-margin">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-10 border-b border-on-primary-container/20">
+      <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline text-title-md">PB</div>
+          <span class="font-headline text-title-lg text-on-primary">Kemahasiswaan Poliban</span>
+        </div>
+        <p class="font-body text-body-md text-on-primary-container max-w-prose">Jl. Brigjen H. Hasan Basri, Kayu Tangi, Banjarmasin Utara, Kalimantan Selatan 70123.</p>
+        <p class="font-mono text-mono-md text-on-primary-container">kemahasiswaan@poliban.ac.id</p>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-sm text-secondary-container uppercase tracking-wider">Navigasi Portal</h3>
+        <ul class="flex flex-col gap-2 font-body text-body-md text-on-primary-container">
+          <li><a href="../beranda/Beranda.html" class="hover:text-on-primary">Beranda</a></li>
+          <li><a href="DaftarDanDetailBerita.html" class="hover:text-on-primary">Berita &amp; Pengumuman</a></li>
+          <li><a href="../direktori-ukm/DirektoriUkm.html" class="hover:text-on-primary">Direktori UKM</a></li>
+          <li><a href="../agenda-ukm/AgendaKegiatanUkm.html" class="hover:text-on-primary">Agenda Kegiatan UKM</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-sm text-secondary-container uppercase tracking-wider">Tautan Sistem Informasi</h3>
+        <ul class="grid grid-cols-2 gap-2 font-body text-body-md text-on-primary-container">
+          <li><a href="#" class="hover:text-on-primary">SIAKAD Poliban</a></li>
+          <li><a href="#" class="hover:text-on-primary">PMB Poliban</a></li>
+          <li><a href="#" class="hover:text-on-primary">E-Learning</a></li>
+          <li><a href="#" class="hover:text-on-primary">Perpustakaan</a></li>
+          <li><a href="#" class="hover:text-on-primary">Tracer Study</a></li>
+          <li><a href="../login-admin/LoginAdmin.html" class="hover:text-secondary-container">Login Admin</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-on-primary-container">
+      <p>&copy; 2026 Bidang Kemahasiswaan Politeknik Negeri Banjarmasin.</p>
+      <p>Resmi &bull; Modern &bull; Melayani</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var articles = [
+        {
+          category: "Prestasi",
+          date: "24 Desember 2026",
+          title: "Tim Robotika Poliban Raih Medali Emas KMIPN VII",
+          img: "../../images/berita_robotika.jpg",
+          paragraphs: [
+            "Tim inovasi mahasiswa Politeknik Negeri Banjarmasin (Poliban) kembali menorehkan prestasi membanggakan pada ajang Kompetisi Mahasiswa Informatika Politeknik Nasional (KMIPN) VII tahun 2026. Dalam kategori Internet of Things dan Otomasi Cerdas, prototipe robot pemilah sampah organik dan anorganik berhasil meraih medali emas.",
+            "Ketua tim, Ahmad Rizaldi (D4 Teknik Elektronika), menyampaikan bahwa pengembangan prototipe dilakukan selama empat bulan di Laboratorium Robotika Student Center dengan bimbingan dosen Jurusan Teknik Elektro.",
+            "Wakil Direktur III Bidang Kemahasiswaan mengapresiasi capaian tersebut dan memastikan dukungan pendanaan riset mahasiswa akan terus ditingkatkan."
+          ]
+        },
+        {
+          category: "Akademik",
+          date: "21 Desember 2026",
+          title: "Sosialisasi Program Magang Berdampak Semester Genap",
+          img: "../../images/berita_beasiswa.jpg",
+          paragraphs: [
+            "Bagian Kemahasiswaan bersama Unit Kerja Sama Industri Poliban menyelenggarakan sosialisasi Program Magang Berdampak bagi mahasiswa semester akhir dari enam jurusan.",
+            "Sebanyak 35 mitra perusahaan pertambangan, perbankan syariah, dan teknologi informasi di Kalimantan Selatan telah menandatangani komitmen penerimaan mahasiswa magang selama satu semester penuh dengan konversi SKS."
+          ]
+        },
+        {
+          category: "Beasiswa",
+          date: "20 Desember 2026",
+          title: "Pendaftaran Beasiswa KIP-Kuliah & PPA Tahun 2026/2027",
+          img: "../../images/hero_poliban_kampus.jpg",
+          paragraphs: [
+            "Diberitahukan kepada seluruh mahasiswa aktif Politeknik Negeri Banjarmasin bahwa pendaftaran dan verifikasi berkas Beasiswa Peningkatan Prestasi Akademik (PPA) serta KIP-Kuliah jalur lanjutan dibuka mulai 20 Desember 2026 hingga 10 Januari 2027.",
+            "Mahasiswa diwajibkan melampirkan transkrip nilai terakhir dengan IPK minimal 3,25 dan surat keterangan aktif dari jurusan masing-masing."
+          ]
+        },
+        {
+          category: "Prestasi",
+          date: "14 Desember 2026",
+          title: "Mahasiswa Poliban Juara 1 Kompetisi Akuntansi Vokasi Nasional",
+          img: "../../images/fasilitas_auditorium.jpg",
+          paragraphs: [
+            "Delegasi Jurusan Akuntansi Poliban berhasil meraih peringkat pertama dalam Olimpiade Akuntansi Vokasi Nasional yang diikuti oleh 42 politeknik negeri di seluruh Indonesia.",
+            "Keberhasilan ini merupakan hasil pembinaan intensif kelompok studi pasar modal dan audit syariah di bawah koordinasi Kemahasiswaan."
+          ]
+        }
+      ];
+
+      var items = document.querySelectorAll(".news-item");
+      var searchInput = document.getElementById("news-search");
+      var filterSelect = document.getElementById("news-filter");
+      var countEl = document.getElementById("news-count");
+
+      function selectArticle(idx) {
+        var a = articles[idx];
+        document.getElementById("detail-img").src = a.img;
+        document.getElementById("detail-badge").querySelector("span").textContent = a.category;
+        document.getElementById("detail-date").textContent = a.date;
+        document.getElementById("detail-title").textContent = a.title;
+        document.getElementById("detail-body").innerHTML = a.paragraphs.map(function (p) {
+          return "<p>" + p + "</p>";
+        }).join("");
+
+        items.forEach(function (btn, i) {
+          if (i === idx) {
+            btn.classList.remove("border", "border-outline-variant");
+            btn.classList.add("border-2", "border-primary");
+          } else {
+            btn.classList.remove("border-2", "border-primary");
+            btn.classList.add("border", "border-outline-variant");
+          }
+        });
+      }
+
+      function applyFilter() {
+        var q = searchInput.value.toLowerCase().trim();
+        var cat = filterSelect.value;
+        var visible = 0;
+        items.forEach(function (btn) {
+          var text = btn.textContent.toLowerCase();
+          var itemCat = btn.getAttribute("data-category");
+          var match = (!q || text.indexOf(q) !== -1) && (cat === "Semua" || itemCat === cat);
+          btn.hidden = !match;
+          if (match) visible++;
+        });
+        countEl.textContent = visible + " artikel";
+      }
+
+      items.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectArticle(Number(btn.getAttribute("data-news-idx")));
+        });
+      });
+      searchInput.addEventListener("input", applyFilter);
+      filterSelect.addEventListener("change", applyFilter);
+    })();
+  </script>
+</body>
+</html>

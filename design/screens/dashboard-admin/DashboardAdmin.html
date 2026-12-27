@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Portal Kemahasiswaan Poliban</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-screen flex">
+
+  <!-- Admin Sidebar (260px) -->
+  <aside aria-label="Navigasi Admin" class="w-64 shrink-0 bg-primary-container text-on-primary min-h-screen flex flex-col justify-between border-r border-primary">
+    <div class="flex flex-col">
+      <!-- Brand -->
+      <div class="h-20 px-gutter-lg flex items-center gap-3 border-b border-on-primary-container/20">
+        <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline text-title-md shrink-0">
+          PB
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-sm text-on-primary leading-tight">Admin Poliban</span>
+          <span class="font-body text-body-sm text-on-primary-container">Kemahasiswaan</span>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="p-gutter-md flex flex-col gap-1">
+        <span class="px-3 py-1.5 font-label text-label-sm text-on-primary-container uppercase tracking-wider">Menu Utama</span>
+        <a href="DashboardAdmin.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../kelola-berita/KelolaBerita.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span>Kelola Berita</span>
+        </a>
+        <a href="../kelola-ukm/KelolaUkmDanKegiatan.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+          <span>Kelola UKM &amp; Agenda</span>
+        </a>
+
+        <span class="px-3 pt-4 pb-1.5 font-label text-label-sm text-on-primary-container uppercase tracking-wider">Modul Portal</span>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>Pengumuman</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span>Program Studi</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span>Fasilitas Kampus</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+          <span>Manajemen Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-on-primary-container/20 flex flex-col gap-2">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+        <span>Lihat Portal Publik</span>
+      </a>
+      <a href="../login-admin/LoginAdmin.html" class="flex items-center gap-3 px-3 py-2 rounded text-secondary-container hover:bg-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Admin Topbar -->
+    <header class="h-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-sm text-primary">Dashboard Admin</h1>
+        <p class="font-body text-body-sm text-on-surface-variant">Ringkasan konten dan aktivitas portal Kemahasiswaan Poliban</p>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">Peran: Admin</span>
+        </span>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline text-title-sm">HR</div>
+          <div class="hidden sm:flex flex-col">
+            <span class="font-title text-title-sm text-on-surface">Hendra Rahmawan</span>
+            <span class="font-body text-body-sm text-on-surface-variant">admin@poliban.ac.id</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Metric Cards -->
+      <section aria-label="Ringkasan Statistik" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg">
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Berita Terbit</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">newspaper</span>
+          </div>
+          <span class="font-headline text-headline-lg text-primary tabular-nums">48</span>
+          <span class="font-body text-body-sm text-success">+4 artikel bulan ini</span>
+        </div>
+
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Pengumuman Aktif</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">campaign</span>
+          </div>
+          <span class="font-headline text-headline-lg text-primary tabular-nums">12</span>
+          <span class="font-body text-body-sm text-on-surface-variant">3 beasiswa &amp; 9 akademik</span>
+        </div>
+
+        <a href="../kelola-ukm/KelolaUkmDanKegiatan.html" class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Jumlah UKM</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">groups</span>
+          </div>
+          <span class="font-headline text-headline-lg text-primary tabular-nums">18</span>
+          <span class="font-body text-body-sm text-on-surface-variant">4 bidang minat &amp; bakat</span>
+        </a>
+
+        <a href="../kelola-ukm/KelolaUkmDanKegiatan.html" class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Jumlah Kegiatan UKM</span>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">event</span>
+          </div>
+          <span class="font-headline text-headline-lg text-primary tabular-nums">9</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Agenda Jan – Feb 2027</span>
+        </a>
+      </section>
+
+      <!-- Aksi Cepat & Tabel Aktivitas -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Tabel Aktivitas Terbaru (8 cols) -->
+        <section class="xl:col-span-8 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-primary">Pembaruan Konten Terbaru</h2>
+            <a href="../kelola-berita/KelolaBerita.html" class="font-label text-label-lg text-primary hover:text-secondary">Kelola Semua Berita</a>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider"><span data-design-text-token="label-md">Konten</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider"><span data-design-text-token="label-md">Modul</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider"><span data-design-text-token="label-md">Status</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider"><span data-design-text-token="label-md">Tanggal</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Tim Robotika Poliban Raih Medali Emas KMIPN VII</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Berita</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terbit</span></td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">24 Des 2026</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Workshop Mikrokontroler &amp; IoT Dasar</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Agenda UKM</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">22 Des 2026</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Pendaftaran Beasiswa KIP-Kuliah &amp; PPA 2026/2027</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Pengumuman</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terbit</span></td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">20 Des 2026</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Panduan Pelaporan Kegiatan Ormawa 2027</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Berita</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Draf</span></td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">19 Des 2026</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Aksi Cepat (4 cols) -->
+        <aside class="xl:col-span-4 rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-primary">Aksi Cepat</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Pintasan langsung ke formulir pengelolaan konten utama.</p>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../kelola-berita/KelolaBerita.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Tambah Berita Baru</span>
+            </a>
+            <a href="../kelola-ukm/KelolaUkmDanKegiatan.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+              <span data-design-text-token="label-lg">Kelola UKM &amp; Agenda</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

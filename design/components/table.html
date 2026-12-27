@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Poliban Kemahasiswaan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-primary mb-2">Table</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Tabel data terstruktur untuk pengelolaan berita, pengumuman, direktori UKM, dan agenda kegiatan di dashboard admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">standard</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Tabel baca ringkas untuk menampilkan aktivitas terbaru atau daftar singkat di dashboard.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-standard -->
+      <div
+        data-component-id="table-standard"
+        data-component-type="table"
+        data-component-variant="standard"
+        class="w-full rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">
+                <span data-design-text-token="label-md">Judul Konten</span>
+              </th>
+              <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">
+                <span data-design-text-token="label-md">Tanggal</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
+                <span data-design-text-token="body-md">Penerimaan Mahasiswa Baru Jalur Prestasi 2026</span>
+              </td>
+              <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="mono-md">24 Des 2026</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">interactive</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Tabel pengelolaan data utama dengan bilah pencarian, pengurutan kolom, tombol aksi per baris, dan paginasi.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-interactive -->
+      <div
+        data-component-id="table-interactive"
+        data-component-type="table"
+        data-component-variant="interactive"
+        class="w-full rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" aria-sort="none" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">
+                <span data-design-text-token="label-md">Nama UKM</span>
+              </th>
+              <th scope="col" aria-sort="ascending" class="px-4 py-3 font-label text-label-md text-primary uppercase tracking-wider">
+                <span data-design-text-token="label-md">Jumlah Kegiatan</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-4 py-3.5 font-body text-body-md text-on-surface font-semibold">
+                <span data-design-text-token="title-sm">UKM Robotika Poliban</span>
+              </td>
+              <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">
+                <span data-design-text-token="mono-md">5</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">selectable</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Tabel dengan kotak centang baris untuk aksi massal bila diperlukan.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-selectable -->
+      <div
+        data-component-id="table-selectable"
+        data-component-type="table"
+        data-component-variant="selectable"
+        class="w-full rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 w-12">
+                <input type="checkbox" aria-label="Pilih semua" class="rounded border-outline-variant text-primary focus:ring-primary">
+              </th>
+              <th scope="col" aria-sort="none" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">
+                <span data-design-text-token="label-md">Agenda Kegiatan</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr aria-selected="true" class="bg-surface-container-low/50">
+              <td class="px-4 py-3.5">
+                <input type="checkbox" checked aria-label="Pilih baris" class="rounded border-outline-variant text-primary focus:ring-primary">
+              </td>
+              <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
+                <span data-design-text-token="body-md">Kontes Robot Indonesia Regional Kalimantan</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

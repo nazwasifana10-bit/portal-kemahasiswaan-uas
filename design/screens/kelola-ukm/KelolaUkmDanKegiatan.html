@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola UKM &amp; Kegiatan — Admin Portal Kemahasiswaan Poliban</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-screen flex">
+
+  <!-- Admin Sidebar (260px) -->
+  <aside aria-label="Navigasi Admin" class="w-64 shrink-0 bg-primary-container text-on-primary min-h-screen flex flex-col justify-between border-r border-primary">
+    <div class="flex flex-col">
+      <div class="h-20 px-gutter-lg flex items-center gap-3 border-b border-on-primary-container/20">
+        <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline text-title-md shrink-0">
+          PB
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-sm text-on-primary leading-tight">Admin Poliban</span>
+          <span class="font-body text-body-sm text-on-primary-container">Kemahasiswaan</span>
+        </div>
+      </div>
+
+      <nav class="p-gutter-md flex flex-col gap-1">
+        <span class="px-3 py-1.5 font-label text-label-sm text-on-primary-container uppercase tracking-wider">Menu Utama</span>
+        <a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../kelola-berita/KelolaBerita.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span>Kelola Berita</span>
+        </a>
+        <a href="KelolaUkmDanKegiatan.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+          <span>Kelola UKM &amp; Agenda</span>
+        </a>
+
+        <span class="px-3 pt-4 pb-1.5 font-label text-label-sm text-on-primary-container uppercase tracking-wider">Modul Portal</span>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>Pengumuman</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span>Program Studi</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span>Fasilitas Kampus</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+          <span>Manajemen Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-on-primary-container/20 flex flex-col gap-2">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-body-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+        <span>Lihat Portal Publik</span>
+      </a>
+      <a href="../login-admin/LoginAdmin.html" class="flex items-center gap-3 px-3 py-2 rounded text-secondary-container hover:bg-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Admin Topbar -->
+    <header class="h-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-sm text-primary">Kelola UKM &amp; Kegiatan UKM</h1>
+        <p class="font-body text-body-sm text-on-surface-variant">Pengelolaan data Unit Kegiatan Mahasiswa beserta jadwal agendanya</p>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">Peran: Admin</span>
+        </span>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline text-title-sm">HR</div>
+          <div class="hidden sm:flex flex-col">
+            <span class="font-title text-title-sm text-on-surface">Hendra Rahmawan</span>
+            <span class="font-body text-body-sm text-on-surface-variant">admin@poliban.ac.id</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Tabs: Data UKM vs Kegiatan UKM -->
+      <div class="flex items-center gap-2 border-b border-outline-variant pb-3" role="tablist" aria-label="Pilih modul UKM">
+        <button type="button" id="tab-btn-ukm" role="tab" aria-selected="true" class="px-4 py-2 rounded bg-primary-container text-on-primary font-label text-label-lg">
+          Data UKM (18)
+        </button>
+        <button type="button" id="tab-btn-kegiatan" role="tab" aria-selected="false" class="px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-primary font-label text-label-lg">
+          Agenda Kegiatan UKM (9)
+        </button>
+      </div>
+
+      <!-- Panel 1: Kelola Data UKM -->
+      <div id="panel-ukm" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <section class="xl:col-span-7 flex flex-col gap-gutter-md">
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider"><span data-design-text-token="label-md">Nama UKM</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider"><span data-design-text-token="label-md">Bidang</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider"><span data-design-text-token="label-md">Kegiatan</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider text-right"><span data-design-text-token="label-md">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5 font-title text-title-sm text-on-surface">UKM Robotika Poliban</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Penalaran &amp; Teknologi</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">3</td>
+                  <td class="px-4 py-3.5 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" aria-label="Edit UKM" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-primary hover:bg-surface-container-low"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">edit</span></button>
+                      <button type="button" aria-label="Hapus UKM" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-error hover:bg-error-container"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5 font-title text-title-sm text-on-surface">UKM Sanggar Seni Banua</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Seni &amp; Budaya</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">2</td>
+                  <td class="px-4 py-3.5 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" aria-label="Edit UKM" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-primary hover:bg-surface-container-low"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">edit</span></button>
+                      <button type="button" aria-label="Hapus UKM" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-error hover:bg-error-container"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5 font-title text-title-sm text-on-surface">UKM Olahraga &amp; Futsal Poliban</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Olahraga</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">2</td>
+                  <td class="px-4 py-3.5 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" aria-label="Edit UKM" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-primary hover:bg-surface-container-low"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">edit</span></button>
+                      <button type="button" aria-label="Hapus UKM" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-error hover:bg-error-container"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="xl:col-span-5 rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+          <h2 class="font-headline text-title-lg text-primary pb-gutter-sm border-b border-outline-variant">Form Tambah / Sunting UKM</h2>
+          <form class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Nama UKM</span>
+              <input type="text" placeholder="Contoh: UKM Bahasa & Debat Poliban" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Bidang Minat</span>
+              <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <option>Penalaran &amp; Teknologi</option>
+                <option>Seni &amp; Budaya</option>
+                <option>Olahraga</option>
+                <option>Sosial &amp; Kerohanian</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Ketua Umum / Pembina</span>
+              <input type="text" placeholder="Nama ketua umum UKM" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Deskripsi Singkat</span>
+              <textarea rows="3" placeholder="Profil singkat dan fokus kegiatan UKM..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+            </label>
+            <div class="flex justify-end gap-gutter-sm pt-2">
+              <button type="reset" class="px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-lg">Reset</button>
+              <button type="button" class="px-5 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg hover:bg-primary">Simpan UKM</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Panel 2: Kelola Kegiatan UKM -->
+      <div id="panel-kegiatan" hidden class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <section class="xl:col-span-7 flex flex-col gap-gutter-md">
+          <div class="w-full rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Nama Kegiatan</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">UKM</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Tanggal</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5 font-title text-title-sm text-on-surface">Workshop Mikrokontroler &amp; IoT Dasar</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">UKM Robotika Poliban</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">12 Jan 2027</td>
+                  <td class="px-4 py-3.5 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" aria-label="Edit kegiatan" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-primary hover:bg-surface-container-low"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">edit</span></button>
+                      <button type="button" aria-label="Hapus kegiatan" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-error hover:bg-error-container"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5 font-title text-title-sm text-on-surface">Turnamen Futsal Antar Jurusan Poliban Cup</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">UKM Olahraga &amp; Futsal</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">19 Jan 2027</td>
+                  <td class="px-4 py-3.5 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" aria-label="Edit kegiatan" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-primary hover:bg-surface-container-low"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">edit</span></button>
+                      <button type="button" aria-label="Hapus kegiatan" class="w-8 h-8 rounded border border-outline-variant inline-flex items-center justify-center text-error hover:bg-error-container"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="xl:col-span-5 rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+          <h2 class="font-headline text-title-lg text-primary pb-gutter-sm border-b border-outline-variant">Form Tambah / Sunting Kegiatan UKM</h2>
+          <form class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">UKM Penyelenggara</span>
+              <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <option>UKM Robotika Poliban</option>
+                <option>UKM Sanggar Seni Banua</option>
+                <option>UKM Olahraga &amp; Futsal Poliban</option>
+                <option>UKM KSR PMI Unit Poliban</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Nama Kegiatan</span>
+              <input type="text" placeholder="Contoh: Seminar Nasional Teknologi Vokasi" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Tanggal</span>
+                <input type="date" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Lokasi</span>
+                <input type="text" placeholder="Auditorium Poliban" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+            </div>
+            <div class="flex justify-end gap-gutter-sm pt-2">
+              <button type="reset" class="px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-lg">Reset</button>
+              <button type="button" class="px-5 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg hover:bg-primary">Simpan Kegiatan</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btnUkm = document.getElementById("tab-btn-ukm");
+      var btnKeg = document.getElementById("tab-btn-kegiatan");
+      var panelUkm = document.getElementById("panel-ukm");
+      var panelKeg = document.getElementById("panel-kegiatan");
+
+      function switchTab(showUkm) {
+        panelUkm.hidden = !showUkm;
+        panelKeg.hidden = showUkm;
+        btnUkm.setAttribute("aria-selected", String(showUkm));
+        btnKeg.setAttribute("aria-selected", String(!showUkm));
+        if (showUkm) {
+          btnUkm.className = "px-4 py-2 rounded bg-primary-container text-on-primary font-label text-label-lg";
+          btnKeg.className = "px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-primary font-label text-label-lg";
+        } else {
+          btnKeg.className = "px-4 py-2 rounded bg-primary-container text-on-primary font-label text-label-lg";
+          btnUkm.className = "px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-primary font-label text-label-lg";
+        }
+      }
+
+      btnUkm.addEventListener("click", function () { switchTab(true); });
+      btnKeg.addEventListener("click", function () { switchTab(false); });
+    })();
+  </script>
+</body>
+</html>
