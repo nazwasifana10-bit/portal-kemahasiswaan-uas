@@ -60,7 +60,7 @@ class DatabaseFoundationTest extends TestCase
     public function test_seeder_creates_admin_from_config_and_public_content(): void
     {
         config([
-            'portal.admin.email' => 'admin@example.test',
+            'portal.admin.email' => 'Admin@Example.Test',
             'portal.admin.password' => 'rahasia-uji-123',
         ]);
 

@@ -14,8 +14,7 @@ class DashboardController extends Controller
     {
         $recentPosts = Post::query()
             ->with('user')
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->limit(5)
             ->get();
 

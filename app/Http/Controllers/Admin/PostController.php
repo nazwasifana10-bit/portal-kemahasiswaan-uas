@@ -29,8 +29,7 @@ class PostController extends Controller
                         ->orWhereLike('category', "%{$search}%");
                 });
             })
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->paginate(10)
             ->withQueryString();
 

@@ -51,4 +51,12 @@ class Post extends Model
     {
         return $query->where('status', self::STATUS_PUBLISHED);
     }
+
+    public function scopeNewestFirst(Builder $query): Builder
+    {
+        return $query
+            ->orderByRaw('CASE WHEN published_at IS NULL THEN 1 ELSE 0 END')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id');
+    }
 }

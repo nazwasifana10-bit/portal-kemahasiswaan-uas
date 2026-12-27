@@ -38,8 +38,7 @@ class PublicPageController extends Controller
         $latestNews = Post::query()
             ->published()
             ->where('type', Post::TYPE_BERITA)
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->limit(2)
             ->get()
             ->map(fn (Post $post) => $this->formatPost($post))
@@ -48,8 +47,7 @@ class PublicPageController extends Controller
         $announcements = Post::query()
             ->published()
             ->where('type', Post::TYPE_PENGUMUMAN)
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->limit(3)
             ->get()
             ->map(fn (Post $post) => [
@@ -128,8 +126,7 @@ class PublicPageController extends Controller
                         ->orWhereLike('category', "%{$query}%");
                 });
             })
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->paginate(9)
             ->withQueryString()
             ->through(fn (Post $post) => $this->formatPost($post));
@@ -155,8 +152,7 @@ class PublicPageController extends Controller
         $related = Post::query()
             ->published()
             ->whereKeyNot($post->getKey())
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->limit(6)
             ->get()
             ->sortByDesc(fn (Post $item) => $item->category === $post->category ? 1 : 0)

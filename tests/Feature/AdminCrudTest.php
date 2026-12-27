@@ -170,6 +170,26 @@ class AdminCrudTest extends TestCase
             ->assertDontSee('Berita Biasa');
     }
 
+    public function test_admin_post_list_places_undated_drafts_after_dated_posts(): void
+    {
+        $admin = $this->admin();
+
+        Post::factory()->published()->for($admin)->create([
+            'title' => 'Berita Bertanggal',
+            'published_at' => now()->subDay(),
+        ]);
+        Post::factory()->for($admin)->create([
+            'title' => 'Draf Tanpa Tanggal',
+            'status' => 'draft',
+            'published_at' => null,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.berita.index'))
+            ->assertOk()
+            ->assertSeeInOrder(['Berita Bertanggal', 'Draf Tanpa Tanggal']);
+    }
+
     public function test_post_search_uses_where_like_and_slug_must_be_unique(): void
     {
         $admin = $this->admin();

@@ -29,7 +29,8 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $throttleKey = 'login:'.Str::transliterate(Str::lower($credentials['email']).'|'.$request->ip());
+        $email = Str::lower(trim($credentials['email']));
+        $throttleKey = 'login:'.Str::transliterate($email.'|'.$request->ip());
 
         if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_ATTEMPTS)) {
             $seconds = RateLimiter::availableIn($throttleKey);
@@ -40,7 +41,7 @@ class LoginController extends Controller
         }
 
         if (! Auth::attempt([
-            'email' => $credentials['email'],
+            'email' => $email,
             'password' => $credentials['password'],
         ], $request->boolean('remember'))) {
             RateLimiter::hit($throttleKey, self::DECAY_SECONDS);

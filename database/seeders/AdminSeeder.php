@@ -4,12 +4,13 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $email = config('portal.admin.email');
+        $email = Str::lower(trim((string) config('portal.admin.email')));
         $password = config('portal.admin.password');
 
         if (blank($email) || blank($password)) {
