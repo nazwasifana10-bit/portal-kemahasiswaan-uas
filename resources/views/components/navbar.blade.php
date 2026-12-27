@@ -5,6 +5,8 @@
         ['label' => 'Program Studi', 'route' => 'study-programs', 'active' => request()->routeIs('study-programs')],
         ['label' => 'Fasilitas', 'route' => 'facilities', 'active' => request()->routeIs('facilities')],
         ['label' => 'Berita & Pengumuman', 'route' => 'news.index', 'active' => request()->routeIs('news.*')],
+        ['label' => 'Direktori UKM', 'route' => 'clubs.index', 'active' => request()->routeIs('clubs.*')],
+        ['label' => 'Agenda UKM', 'route' => 'agenda.index', 'active' => request()->routeIs('agenda.*')],
     ];
 @endphp
 

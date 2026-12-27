@@ -74,6 +74,9 @@
                         <x-news-card :news="$item" />
                     @endforeach
                 </div>
+                <div class="pt-2">
+                    {{ $news->links() }}
+                </div>
             @else
                 <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col items-center text-center gap-gutter-sm py-12">
                     <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">search_off</span>

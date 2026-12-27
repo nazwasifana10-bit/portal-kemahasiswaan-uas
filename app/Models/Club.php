@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImage;
 use Database\Factories\ClubFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Club extends Model
 {
     /** @use HasFactory<ClubFactory> */
-    use HasFactory;
+    use HasFactory, HasImage;
 
     protected function casts(): array
     {
@@ -24,10 +25,5 @@ class Club extends Model
     public function events(): HasMany
     {
         return $this->hasMany(ClubEvent::class);
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 }

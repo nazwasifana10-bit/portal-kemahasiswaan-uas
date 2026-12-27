@@ -19,17 +19,22 @@
                 <li><a href="{{ route('study-programs') }}" class="hover:text-on-primary transition-colors duration-state-change">Program Studi</a></li>
                 <li><a href="{{ route('facilities') }}" class="hover:text-on-primary transition-colors duration-state-change">Fasilitas</a></li>
                 <li><a href="{{ route('news.index') }}" class="hover:text-on-primary transition-colors duration-state-change">Berita &amp; Pengumuman</a></li>
+                <li><a href="{{ route('clubs.index') }}" class="hover:text-on-primary transition-colors duration-state-change">Direktori UKM</a></li>
+                <li><a href="{{ route('agenda.index') }}" class="hover:text-on-primary transition-colors duration-state-change">Agenda UKM</a></li>
             </ul>
         </div>
 
         <div class="md:col-span-4 flex flex-col gap-gutter-sm">
             <h3 class="font-headline text-title-sm text-secondary-container uppercase tracking-wider">Tautan Sistem Informasi</h3>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-body text-body-md text-on-primary-container">
-                <li><a href="#" class="hover:text-on-primary inline-flex items-center gap-1 transition-colors duration-state-change">SIAKAD Poliban <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
-                <li><a href="#" class="hover:text-on-primary inline-flex items-center gap-1 transition-colors duration-state-change">PMB Poliban <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
-                <li><a href="#" class="hover:text-on-primary inline-flex items-center gap-1 transition-colors duration-state-change">E-Learning <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
-                <li><a href="#" class="hover:text-on-primary inline-flex items-center gap-1 transition-colors duration-state-change">Perpustakaan <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
-                <li><a href="#" class="hover:text-on-primary inline-flex items-center gap-1 transition-colors duration-state-change">Tracer Study <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+                @foreach (($siteLinks ?? collect()) as $link)
+                    <li>
+                        <a href="{{ $link->url }}" @if (\Illuminate\Support\Str::startsWith($link->url, ['http://', 'https://'])) target="_blank" rel="noopener noreferrer" @endif class="hover:text-on-primary inline-flex items-center gap-1 transition-colors duration-state-change">
+                            {{ $link->label }}
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">{{ $link->icon ?: 'open_in_new' }}</span>
+                        </a>
+                    </li>
+                @endforeach
                 @if (Route::has('login'))
                     <li><a href="{{ route('login') }}" class="hover:text-secondary-container inline-flex items-center gap-1 transition-colors duration-state-change">Login Admin <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span></a></li>
                 @endif

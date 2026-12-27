@@ -36,9 +36,4 @@ class ClubEvent extends Model
     {
         return $this->belongsTo(Club::class);
     }
-
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
-    }
 }

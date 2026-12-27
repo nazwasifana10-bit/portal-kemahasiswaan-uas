@@ -28,7 +28,7 @@
                         <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">visibility</span>
                         <h3 class="font-headline text-title-lg text-primary">Visi</h3>
                     </div>
-                    <p class="font-body text-body-lg text-on-surface text-pretty">{{ $vision }}</p>
+                    <p class="font-body text-body-lg text-on-surface text-pretty">{{ $vision ?: 'Visi belum diisi.' }}</p>
                 </div>
 
                 <div class="lg:col-span-7 rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
@@ -36,14 +36,18 @@
                         <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">flag</span>
                         <h3 class="font-headline text-title-lg text-primary">Misi</h3>
                     </div>
-                    <ol class="flex flex-col gap-gutter-sm">
-                        @foreach ($missions as $mission)
-                            <li class="flex items-start gap-3">
-                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm tabular-nums shrink-0">{{ $loop->iteration }}</span>
-                                <p class="font-body text-body-md text-on-surface-variant">{{ $mission }}</p>
-                            </li>
-                        @endforeach
-                    </ol>
+                    @if (count($missions) > 0)
+                        <ol class="flex flex-col gap-gutter-sm">
+                            @foreach ($missions as $mission)
+                                <li class="flex items-start gap-3">
+                                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm tabular-nums shrink-0">{{ $loop->iteration }}</span>
+                                    <p class="font-body text-body-md text-on-surface-variant">{{ $mission }}</p>
+                                </li>
+                            @endforeach
+                        </ol>
+                    @else
+                        <p class="font-body text-body-md text-on-surface-variant">Misi belum diisi.</p>
+                    @endif
                 </div>
             </div>
         </div>
