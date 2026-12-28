@@ -15,6 +15,15 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PublicPageController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/_cek-env', fn () => response()->json([
+    'key_len' => strlen((string) config('filesystems.disks.s3.key')),
+    'secret_len' => strlen((string) config('filesystems.disks.s3.secret')),
+    'bucket' => config('filesystems.disks.s3.bucket'),
+    'endpoint_set' => filled(config('filesystems.disks.s3.endpoint')),
+    'region' => config('filesystems.disks.s3.region'),
+    'media_disk' => config('portal.media_disk'),
+]));
+
 Route::get('/', [PublicPageController::class, 'home'])->name('home');
 Route::get('/profil', [PublicPageController::class, 'profile'])->name('profile');
 Route::get('/program-studi', [PublicPageController::class, 'studyPrograms'])->name('study-programs');
